@@ -1,0 +1,747 @@
+{
+  "name": "01 - Dynamic Lead CRM Capture",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "c5d5fea0-ead5-5db4-9f48-9b95e0d8926d",
+      "name": "Uji Manual",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\"_manual_demo\": true}",
+        "includeOtherFields": false,
+        "options": {}
+      },
+      "id": "032b60e8-1934-557e-8f38-81dcf0fcf36a",
+      "name": "Tandai Uji Manual",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        260,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "dynamic-lead",
+        "authentication": "none",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "d3e52c24-8715-541f-a51d-d47d116ad331",
+      "name": "Webhook Masuk",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        220
+      ],
+      "webhookId": "14a9f5e2-eb7c-59ea-ae1e-fc56f05e2dd1"
+    },
+    {
+      "parameters": {
+        "authentication": "none",
+        "formTitle": "Hubungi Kami",
+        "formDescription": "Silakan isi formulir berikut.",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Nama",
+              "fieldType": "text",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Email",
+              "fieldType": "email",
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Telepon",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Kategori",
+              "fieldType": "text",
+              "requiredField": false
+            },
+            {
+              "fieldLabel": "Pesan",
+              "fieldType": "textarea",
+              "requiredField": false
+            }
+          ]
+        },
+        "responseMode": "onReceived",
+        "options": {
+          "path": "dynamic-lead-form",
+          "buttonLabel": "Kirim",
+          "appendAttribution": false
+        }
+      },
+      "id": "0d1f5b2d-c843-56bf-9ddf-82273e11fe47",
+      "name": "Formulir",
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.2,
+      "position": [
+        0,
+        440
+      ],
+      "webhookId": "c929845d-9c32-5431-bf9a-ed95ab9a418b"
+    },
+    {
+      "parameters": {
+        "mode": "raw",
+        "jsonOutput": "{\n  \"config\": {\n    \"dry_run\": true,\n    \"business_name\": \"Nama Usaha Anda\",\n    \"timezone\": \"Asia/Jakarta\",\n    \"currency\": \"Rp\",\n    \"spreadsheet_id\": \"GANTI_DENGAN_ID_GOOGLE_SHEETS\",\n    \"sheet_name\": \"Leads\",\n    \"telegram_enabled\": true,\n    \"telegram_chat_id\": \"GANTI_DENGAN_CHAT_ID_TELEGRAM\",\n    \"email_enabled\": true,\n    \"from_email\": \"pengirim@example.com\",\n    \"report_email\": \"admin@example.com\",\n    \"fields\": {\n      \"name\": [\n        \"name\",\n        \"nama\",\n        \"Nama\"\n      ],\n      \"email\": [\n        \"email\",\n        \"Email\"\n      ],\n      \"phone\": [\n        \"phone\",\n        \"telepon\",\n        \"Telepon\",\n        \"whatsapp\"\n      ],\n      \"category\": [\n        \"category\",\n        \"kategori\",\n        \"Kategori\"\n      ],\n      \"message\": [\n        \"message\",\n        \"pesan\",\n        \"Pesan\"\n      ],\n      \"value\": [\n        \"value\",\n        \"nilai\",\n        \"Nilai\"\n      ]\n    },\n    \"categories\": [\n      {\n        \"route\": \"sales\",\n        \"values\": [\n          \"sales\",\n          \"penjualan\",\n          \"harga\",\n          \"order\",\n          \"konsultasi\",\n          \"pasien baru\",\n          \"lamaran\"\n        ],\n        \"label\": \"Calon Pelanggan\",\n        \"telegram_chat_id\": \"\"\n      },\n      {\n        \"route\": \"support\",\n        \"values\": [\n          \"support\",\n          \"bantuan\",\n          \"keluhan\",\n          \"pertanyaan\"\n        ],\n        \"label\": \"Pertanyaan / Bantuan\",\n        \"telegram_chat_id\": \"\"\n      }\n    ],\n    \"default_route\": \"general\",\n    \"ignored_categories\": [\n      \"spam\"\n    ],\n    \"notification_template\": \"[{business_name}] Data baru — {category_label}\\nNama: {name}\\nEmail: {email}\\nTelepon: {phone}\\nPesan: {message}\",\n    \"reply_subject\": \"Kami telah menerima pesan Anda — {business_name}\",\n    \"reply_template\": \"Halo {name},\\n\\nTerima kasih telah menghubungi {business_name}. Pesan Anda sudah kami terima dan akan segera ditindaklanjuti.\\n\\nSalam,\\n{business_name}\",\n    \"demo_records\": [\n      {\n        \"nama\": \"Budi Contoh\",\n        \"email\": \"budi@example.com\",\n        \"telepon\": \"080000000001\",\n        \"kategori\": \"penjualan\",\n        \"pesan\": \"Saya ingin mengetahui harga layanan.\",\n        \"nilai\": 250000\n      },\n      {\n        \"nama\": \"Siti Contoh\",\n        \"email\": \"siti@example.com\",\n        \"kategori\": \"bantuan\",\n        \"pesan\": \"Bagaimana jadwal layanan?\"\n      }\n    ]\n  }\n}",
+        "includeOtherFields": true,
+        "options": {
+          "dotNotation": false
+        }
+      },
+      "id": "60a75e6f-0c7d-5d57-acb7-0f4232eda666",
+      "name": "Config",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        520,
+        0
+      ],
+      "notes": "Ubah nilai JSON pada node ini untuk menyesuaikan bidang usaha.",
+      "notesInFlow": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const c = $('Config').first().json.config;\nif (typeof c.dry_run !== 'boolean') throw new Error('Config.dry_run harus true atau false.');\nconst low = v => String(v ?? '').trim().toLowerCase();\nconst get = (o, p) => {\n  if (o == null) return undefined;\n  if (Object.prototype.hasOwnProperty.call(Object(o), p)) return o[p];\n  return String(p).split('.').reduce((v, k) => v == null ? undefined : v[k], o);\n};\nconst pick = (o, aliases, fallback = '') => {\n  for (const p of (Array.isArray(aliases) ? aliases : [aliases])) {\n    const v = get(o, p);\n    if (v !== undefined && v !== null && v !== '') return v;\n  }\n  return fallback;\n};\nconst num = v => {\n  if (v === '' || v === null || v === undefined) return 0;\n  const n = Number(v);\n  if (!Number.isFinite(n)) throw new Error('Nilai angka tidak valid: ' + String(v) + '. Gunakan angka tanpa pemisah ribuan.');\n  return n;\n};\nconst validEmail = v => /^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(String(v ?? ''));\nconst render = (tpl, data) => String(tpl).replace(/\\{([a-zA-Z0-9_]+)\\}/g, (m, k) => data[k] !== undefined ? String(data[k]) : m);\nconst parts = new Intl.DateTimeFormat('en-CA', {timeZone: c.timezone || 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());\nconst part = t => parts.find(p => p.type === t).value;\nconst today = c.reference_date || (part('year') + '-' + part('month') + '-' + part('day'));\nconst dateNumber = s => {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(s))) return NaN;\n  const d = new Date(String(s) + 'T00:00:00Z');\n  return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === s ? d.getTime() : NaN;\n};\nconst shiftDay = (s, n) => new Date(dateNumber(s) + n * 86400000).toISOString().slice(0,10);\nconst money = n => (c.currency || 'Rp') + ' ' + Number(n).toLocaleString('id-ID', {maximumFractionDigits: 2});\nconst unpack = j => {\n  if (j && j.body && typeof j.body === 'object' && !Array.isArray(j.body) && ('headers' in j || 'webhookUrl' in j)) return j.body;\n  return j || {};\n};\nconst item = (json, i = 0) => ({json, pairedItem: {item: i}});\nconst clean = (v, max = 2000) => String(v ?? '').trim().slice(0, max);\nconst input = () => $input.all().map(i => i.json);\nfunction parseCSV(text, delimiter = ',') {\n  text = String(text ?? '').replace(/^\\uFEFF/, '');\n  const rows = []; let row = [], cell = '', quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (ch === '\"') {\n      if (quoted && text[i+1] === '\"') { cell += '\"'; i++; }\n      else quoted = !quoted;\n    } else if (ch === delimiter && !quoted) { row.push(cell); cell = ''; }\n    else if ((ch === '\\n' || ch === '\\r') && !quoted) {\n      if (ch === '\\r' && text[i+1] === '\\n') i++;\n      row.push(cell); rows.push(row); row = []; cell = '';\n    } else cell += ch;\n  }\n  if (quoted) throw new Error('CSV tidak valid: tanda kutip tidak ditutup.');\n  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }\n  const nonempty = rows.filter(r => r.some(v => v !== ''));\n  if (!nonempty.length) return [];\n  const headers = nonempty.shift().map(h => h.trim());\n  return nonempty.map(r => Object.fromEntries(headers.map((h,i) => [h, r[i] ?? ''])));\n}\nfunction records() {\n  const result = [];\n  for (const original of input()) {\n    let j = unpack(original);\n    if (!j || Object.keys(j).length === 0) continue;\n    if (!c.dry_run && c.source === 'csv') {\n      result.push(...parseCSV(j.data, c.csv_delimiter || ',')); continue;\n    }\n    if (!c.dry_run && ['json','webhook'].includes(c.source)) {\n      if (c.records_path) {\n        j = get(j, c.records_path);\n        if (j === undefined) throw new Error('records_path tidak ditemukan: ' + c.records_path);\n      } else {\n        for (const k of ['records','data','items']) if (Array.isArray(j[k])) { j = j[k]; break; }\n      }\n    }\n    result.push(...(Array.isArray(j) ? j : [j]));\n  }\n  return result.filter(r => r && typeof r === 'object' && Object.keys(r).length);\n}\n\nreturn input().map((original,i) => {\n const j = original._manual_demo ? (c.demo_records || [])[0] : unpack(original);\n const batch = original._manual_demo ? (c.demo_records || []) : [j];\n return batch.map(r => {\n   const phoneRaw = clean(pick(r,c.fields.phone),40);\n   let phone = phoneRaw.replace(/[^\\d+]/g,'');\n   if (phone.startsWith('0')) phone = '+62' + phone.slice(1);\n   return item({\n     created_at:new Date().toISOString(),\n     name:clean(pick(r,c.fields.name),150),\n     email:low(pick(r,c.fields.email)),\n     phone,\n     category:low(pick(r,c.fields.category,'general')),\n     message:clean(pick(r,c.fields.message)),\n     value:num(pick(r,c.fields.value,0))\n   },i);\n });\n}).flat();\n"
+      },
+      "id": "5a6d68db-1581-5f84-8935-322f2d5599cb",
+      "name": "Normalisasi Data",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        780,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const c = $('Config').first().json.config;\nif (typeof c.dry_run !== 'boolean') throw new Error('Config.dry_run harus true atau false.');\nconst low = v => String(v ?? '').trim().toLowerCase();\nconst get = (o, p) => {\n  if (o == null) return undefined;\n  if (Object.prototype.hasOwnProperty.call(Object(o), p)) return o[p];\n  return String(p).split('.').reduce((v, k) => v == null ? undefined : v[k], o);\n};\nconst pick = (o, aliases, fallback = '') => {\n  for (const p of (Array.isArray(aliases) ? aliases : [aliases])) {\n    const v = get(o, p);\n    if (v !== undefined && v !== null && v !== '') return v;\n  }\n  return fallback;\n};\nconst num = v => {\n  if (v === '' || v === null || v === undefined) return 0;\n  const n = Number(v);\n  if (!Number.isFinite(n)) throw new Error('Nilai angka tidak valid: ' + String(v) + '. Gunakan angka tanpa pemisah ribuan.');\n  return n;\n};\nconst validEmail = v => /^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(String(v ?? ''));\nconst render = (tpl, data) => String(tpl).replace(/\\{([a-zA-Z0-9_]+)\\}/g, (m, k) => data[k] !== undefined ? String(data[k]) : m);\nconst parts = new Intl.DateTimeFormat('en-CA', {timeZone: c.timezone || 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());\nconst part = t => parts.find(p => p.type === t).value;\nconst today = c.reference_date || (part('year') + '-' + part('month') + '-' + part('day'));\nconst dateNumber = s => {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(s))) return NaN;\n  const d = new Date(String(s) + 'T00:00:00Z');\n  return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === s ? d.getTime() : NaN;\n};\nconst shiftDay = (s, n) => new Date(dateNumber(s) + n * 86400000).toISOString().slice(0,10);\nconst money = n => (c.currency || 'Rp') + ' ' + Number(n).toLocaleString('id-ID', {maximumFractionDigits: 2});\nconst unpack = j => {\n  if (j && j.body && typeof j.body === 'object' && !Array.isArray(j.body) && ('headers' in j || 'webhookUrl' in j)) return j.body;\n  return j || {};\n};\nconst item = (json, i = 0) => ({json, pairedItem: {item: i}});\nconst clean = (v, max = 2000) => String(v ?? '').trim().slice(0, max);\nconst input = () => $input.all().map(i => i.json);\nfunction parseCSV(text, delimiter = ',') {\n  text = String(text ?? '').replace(/^\\uFEFF/, '');\n  const rows = []; let row = [], cell = '', quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (ch === '\"') {\n      if (quoted && text[i+1] === '\"') { cell += '\"'; i++; }\n      else quoted = !quoted;\n    } else if (ch === delimiter && !quoted) { row.push(cell); cell = ''; }\n    else if ((ch === '\\n' || ch === '\\r') && !quoted) {\n      if (ch === '\\r' && text[i+1] === '\\n') i++;\n      row.push(cell); rows.push(row); row = []; cell = '';\n    } else cell += ch;\n  }\n  if (quoted) throw new Error('CSV tidak valid: tanda kutip tidak ditutup.');\n  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }\n  const nonempty = rows.filter(r => r.some(v => v !== ''));\n  if (!nonempty.length) return [];\n  const headers = nonempty.shift().map(h => h.trim());\n  return nonempty.map(r => Object.fromEntries(headers.map((h,i) => [h, r[i] ?? ''])));\n}\nfunction records() {\n  const result = [];\n  for (const original of input()) {\n    let j = unpack(original);\n    if (!j || Object.keys(j).length === 0) continue;\n    if (!c.dry_run && c.source === 'csv') {\n      result.push(...parseCSV(j.data, c.csv_delimiter || ',')); continue;\n    }\n    if (!c.dry_run && ['json','webhook'].includes(c.source)) {\n      if (c.records_path) {\n        j = get(j, c.records_path);\n        if (j === undefined) throw new Error('records_path tidak ditemukan: ' + c.records_path);\n      } else {\n        for (const k of ['records','data','items']) if (Array.isArray(j[k])) { j = j[k]; break; }\n      }\n    }\n    result.push(...(Array.isArray(j) ? j : [j]));\n  }\n  return result.filter(r => r && typeof r === 'object' && Object.keys(r).length);\n}\n\nreturn input().flatMap((r,i) => {\n if ((!r.name && !validEmail(r.email) && !r.phone) || c.ignored_categories.map(low).includes(r.category)) return [];\n const found = c.categories.find(x => x.values.map(low).includes(r.category));\n const route = found ? found.route : c.default_route;\n if (!['sales','support','general'].includes(route)) throw new Error('Route kategori harus sales, support, atau general.');\n const d={...r,route,category_label:found ? found.label : 'Umum',business_name:c.business_name};\n const recipient=validEmail(d.email)?d.email:'';\n return [item({...d,chat_id:(found && found.telegram_chat_id) || c.telegram_chat_id,\n   notification:render(c.notification_template,d).slice(0,3900),recipient,\n   subject:render(c.reply_subject,d).replace(/[\\r\\n]+/g,' '),email_text:render(c.reply_template,d)},i)];\n});\n"
+      },
+      "id": "07c5e67d-d3c4-51e2-91f7-809d2d2d581f",
+      "name": "Filter dan Klasifikasi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1040,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "92fc7ba8-504c-5a4d-a6df-f96d3617febd",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "sales",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "sales"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "6b1f0f93-c604-5557-b94c-ba04911f24a9",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "support",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "support"
+            },
+            {
+              "conditions": {
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "fb231c37-6f10-5b8f-976d-90415b05b32d",
+                    "leftValue": "={{ $json.route }}",
+                    "rightValue": "general",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ],
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                }
+              },
+              "renameOutput": true,
+              "outputKey": "general"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "e6105ee5-cc5d-55a0-97b1-397484fc0520",
+      "name": "Arahkan Kategori",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1300,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "527ea52d-f994-5d38-b999-2f93d8be2964",
+      "name": "Lead Sales",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "decbea6a-2a58-5154-99f4-1e67ca3a5e98",
+      "name": "Lead Support",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        220
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "d160e741-d065-5612-aec5-b6323d496bf1",
+      "name": "Lead Umum",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        1560,
+        440
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "6b473573-dd85-50b4-b269-545e71f15e96",
+              "leftValue": "={{ String($('Config').first().json.config.dry_run) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "id": "84d357dc-ef5e-5ed7-bac7-07fa0bf1799f",
+      "name": "Mode Demo?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1820,
+        0
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "8892cc94-c87e-5cdb-b72b-d7bbac1c319a",
+      "name": "Hasil Demo",
+      "type": "n8n-nodes-base.noOp",
+      "typeVersion": 1,
+      "position": [
+        2080,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const c = $('Config').first().json.config;\nif (typeof c.dry_run !== 'boolean') throw new Error('Config.dry_run harus true atau false.');\nconst low = v => String(v ?? '').trim().toLowerCase();\nconst get = (o, p) => {\n  if (o == null) return undefined;\n  if (Object.prototype.hasOwnProperty.call(Object(o), p)) return o[p];\n  return String(p).split('.').reduce((v, k) => v == null ? undefined : v[k], o);\n};\nconst pick = (o, aliases, fallback = '') => {\n  for (const p of (Array.isArray(aliases) ? aliases : [aliases])) {\n    const v = get(o, p);\n    if (v !== undefined && v !== null && v !== '') return v;\n  }\n  return fallback;\n};\nconst num = v => {\n  if (v === '' || v === null || v === undefined) return 0;\n  const n = Number(v);\n  if (!Number.isFinite(n)) throw new Error('Nilai angka tidak valid: ' + String(v) + '. Gunakan angka tanpa pemisah ribuan.');\n  return n;\n};\nconst validEmail = v => /^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(String(v ?? ''));\nconst render = (tpl, data) => String(tpl).replace(/\\{([a-zA-Z0-9_]+)\\}/g, (m, k) => data[k] !== undefined ? String(data[k]) : m);\nconst parts = new Intl.DateTimeFormat('en-CA', {timeZone: c.timezone || 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());\nconst part = t => parts.find(p => p.type === t).value;\nconst today = c.reference_date || (part('year') + '-' + part('month') + '-' + part('day'));\nconst dateNumber = s => {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(s))) return NaN;\n  const d = new Date(String(s) + 'T00:00:00Z');\n  return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === s ? d.getTime() : NaN;\n};\nconst shiftDay = (s, n) => new Date(dateNumber(s) + n * 86400000).toISOString().slice(0,10);\nconst money = n => (c.currency || 'Rp') + ' ' + Number(n).toLocaleString('id-ID', {maximumFractionDigits: 2});\nconst unpack = j => {\n  if (j && j.body && typeof j.body === 'object' && !Array.isArray(j.body) && ('headers' in j || 'webhookUrl' in j)) return j.body;\n  return j || {};\n};\nconst item = (json, i = 0) => ({json, pairedItem: {item: i}});\nconst clean = (v, max = 2000) => String(v ?? '').trim().slice(0, max);\nconst input = () => $input.all().map(i => i.json);\nfunction parseCSV(text, delimiter = ',') {\n  text = String(text ?? '').replace(/^\\uFEFF/, '');\n  const rows = []; let row = [], cell = '', quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (ch === '\"') {\n      if (quoted && text[i+1] === '\"') { cell += '\"'; i++; }\n      else quoted = !quoted;\n    } else if (ch === delimiter && !quoted) { row.push(cell); cell = ''; }\n    else if ((ch === '\\n' || ch === '\\r') && !quoted) {\n      if (ch === '\\r' && text[i+1] === '\\n') i++;\n      row.push(cell); rows.push(row); row = []; cell = '';\n    } else cell += ch;\n  }\n  if (quoted) throw new Error('CSV tidak valid: tanda kutip tidak ditutup.');\n  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }\n  const nonempty = rows.filter(r => r.some(v => v !== ''));\n  if (!nonempty.length) return [];\n  const headers = nonempty.shift().map(h => h.trim());\n  return nonempty.map(r => Object.fromEntries(headers.map((h,i) => [h, r[i] ?? ''])));\n}\nfunction records() {\n  const result = [];\n  for (const original of input()) {\n    let j = unpack(original);\n    if (!j || Object.keys(j).length === 0) continue;\n    if (!c.dry_run && c.source === 'csv') {\n      result.push(...parseCSV(j.data, c.csv_delimiter || ',')); continue;\n    }\n    if (!c.dry_run && ['json','webhook'].includes(c.source)) {\n      if (c.records_path) {\n        j = get(j, c.records_path);\n        if (j === undefined) throw new Error('records_path tidak ditemukan: ' + c.records_path);\n      } else {\n        for (const k of ['records','data','items']) if (Array.isArray(j[k])) { j = j[k]; break; }\n      }\n    }\n    result.push(...(Array.isArray(j) ? j : [j]));\n  }\n  return result.filter(r => r && typeof r === 'object' && Object.keys(r).length);\n}\n\nconst columns = [\"created_at\", \"name\", \"email\", \"phone\", \"category\", \"category_label\", \"route\", \"message\", \"value\"];\nreturn input().map((r,i) => item(Object.fromEntries(columns.map(k => [k, r[k] ?? ''])),i));\n"
+      },
+      "id": "b989c01f-7f9b-595f-9e75-592c0f072469",
+      "name": "Siapkan Baris Spreadsheet",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2080,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "authentication": "oAuth2",
+        "resource": "sheet",
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $('Config').first().json.config.spreadsheet_id }}"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "={{ $('Config').first().json.config.sheet_name }}"
+        },
+        "options": {
+          "cellFormat": "RAW",
+          "handlingExtraData": "insertInNewColumn"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": [],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        }
+      },
+      "id": "bd45fbee-d944-56b7-b035-ea4e129912fc",
+      "name": "Simpan ke Google Sheets",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [
+        2340,
+        0
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "REPLACE_GOOGLE_SHEETS",
+          "name": "Google Sheets - Hubungkan Akun Anda"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "language": "javaScript",
+        "jsCode": "const c = $('Config').first().json.config;\nif (typeof c.dry_run !== 'boolean') throw new Error('Config.dry_run harus true atau false.');\nconst low = v => String(v ?? '').trim().toLowerCase();\nconst get = (o, p) => {\n  if (o == null) return undefined;\n  if (Object.prototype.hasOwnProperty.call(Object(o), p)) return o[p];\n  return String(p).split('.').reduce((v, k) => v == null ? undefined : v[k], o);\n};\nconst pick = (o, aliases, fallback = '') => {\n  for (const p of (Array.isArray(aliases) ? aliases : [aliases])) {\n    const v = get(o, p);\n    if (v !== undefined && v !== null && v !== '') return v;\n  }\n  return fallback;\n};\nconst num = v => {\n  if (v === '' || v === null || v === undefined) return 0;\n  const n = Number(v);\n  if (!Number.isFinite(n)) throw new Error('Nilai angka tidak valid: ' + String(v) + '. Gunakan angka tanpa pemisah ribuan.');\n  return n;\n};\nconst validEmail = v => /^[^\\s@,;<>]+@[^\\s@,;<>]+\\.[^\\s@,;<>]+$/.test(String(v ?? ''));\nconst render = (tpl, data) => String(tpl).replace(/\\{([a-zA-Z0-9_]+)\\}/g, (m, k) => data[k] !== undefined ? String(data[k]) : m);\nconst parts = new Intl.DateTimeFormat('en-CA', {timeZone: c.timezone || 'Asia/Jakarta', year:'numeric', month:'2-digit', day:'2-digit'}).formatToParts(new Date());\nconst part = t => parts.find(p => p.type === t).value;\nconst today = c.reference_date || (part('year') + '-' + part('month') + '-' + part('day'));\nconst dateNumber = s => {\n  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(String(s))) return NaN;\n  const d = new Date(String(s) + 'T00:00:00Z');\n  return Number.isFinite(d.getTime()) && d.toISOString().slice(0,10) === s ? d.getTime() : NaN;\n};\nconst shiftDay = (s, n) => new Date(dateNumber(s) + n * 86400000).toISOString().slice(0,10);\nconst money = n => (c.currency || 'Rp') + ' ' + Number(n).toLocaleString('id-ID', {maximumFractionDigits: 2});\nconst unpack = j => {\n  if (j && j.body && typeof j.body === 'object' && !Array.isArray(j.body) && ('headers' in j || 'webhookUrl' in j)) return j.body;\n  return j || {};\n};\nconst item = (json, i = 0) => ({json, pairedItem: {item: i}});\nconst clean = (v, max = 2000) => String(v ?? '').trim().slice(0, max);\nconst input = () => $input.all().map(i => i.json);\nfunction parseCSV(text, delimiter = ',') {\n  text = String(text ?? '').replace(/^\\uFEFF/, '');\n  const rows = []; let row = [], cell = '', quoted = false;\n  for (let i = 0; i < text.length; i++) {\n    const ch = text[i];\n    if (ch === '\"') {\n      if (quoted && text[i+1] === '\"') { cell += '\"'; i++; }\n      else quoted = !quoted;\n    } else if (ch === delimiter && !quoted) { row.push(cell); cell = ''; }\n    else if ((ch === '\\n' || ch === '\\r') && !quoted) {\n      if (ch === '\\r' && text[i+1] === '\\n') i++;\n      row.push(cell); rows.push(row); row = []; cell = '';\n    } else cell += ch;\n  }\n  if (quoted) throw new Error('CSV tidak valid: tanda kutip tidak ditutup.');\n  if (cell !== '' || row.length) { row.push(cell); rows.push(row); }\n  const nonempty = rows.filter(r => r.some(v => v !== ''));\n  if (!nonempty.length) return [];\n  const headers = nonempty.shift().map(h => h.trim());\n  return nonempty.map(r => Object.fromEntries(headers.map((h,i) => [h, r[i] ?? ''])));\n}\nfunction records() {\n  const result = [];\n  for (const original of input()) {\n    let j = unpack(original);\n    if (!j || Object.keys(j).length === 0) continue;\n    if (!c.dry_run && c.source === 'csv') {\n      result.push(...parseCSV(j.data, c.csv_delimiter || ',')); continue;\n    }\n    if (!c.dry_run && ['json','webhook'].includes(c.source)) {\n      if (c.records_path) {\n        j = get(j, c.records_path);\n        if (j === undefined) throw new Error('records_path tidak ditemukan: ' + c.records_path);\n      } else {\n        for (const k of ['records','data','items']) if (Array.isArray(j[k])) { j = j[k]; break; }\n      }\n    }\n    result.push(...(Array.isArray(j) ? j : [j]));\n  }\n  return result.filter(r => r && typeof r === 'object' && Object.keys(r).length);\n}\n\nreturn input().map((r,i)=>{\n const found=c.categories.find(x=>x.values.map(low).includes(r.category));\n const d={...r,business_name:c.business_name};\n return item({...d,chat_id:(found && found.telegram_chat_id)||c.telegram_chat_id,\n notification:render(c.notification_template,d).slice(0,3900),\n recipient:validEmail(d.email)?d.email:'',\n subject:render(c.reply_subject,d).replace(/[\\r\\n]+/g,' '),\n email_text:render(c.reply_template,d)},i);\n});\n"
+      },
+      "id": "c36c8bb5-d14e-5c64-b557-1f640e22491c",
+      "name": "Pulihkan Data Notifikasi",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        2600,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "4081f677-cbda-5e41-b85a-31ba86697356",
+              "leftValue": "={{ String(Boolean($('Config').first().json.config.telegram_enabled && $json.chat_id)) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "id": "dd2c2a90-652c-5baf-a87f-7fea4e231ab0",
+      "name": "Kirim Telegram?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        0
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "message",
+        "operation": "sendMessage",
+        "chatId": "={{ $json.chat_id }}",
+        "text": "={{ $json.notification }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "e8642cd0-265e-5259-9dad-bbf507dc2127",
+      "name": "Notifikasi Telegram",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        3120,
+        0
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "REPLACE_TELEGRAM",
+          "name": "Telegram Bot - Hubungkan Akun Anda"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "0e179f3a-d0a2-5884-8b2f-32ab201e1d79",
+              "leftValue": "={{ String(Boolean($('Config').first().json.config.email_enabled && $json.recipient)) }}",
+              "rightValue": "true",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          }
+        },
+        "options": {}
+      },
+      "id": "0bb31d6f-e02a-581b-aa12-6917a38f5c21",
+      "name": "Kirim Email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2860,
+        220
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "send",
+        "fromEmail": "={{ $('Config').first().json.config.from_email }}",
+        "toEmail": "={{ $json.recipient }}",
+        "subject": "={{ $json.subject }}",
+        "emailFormat": "text",
+        "text": "={{ $json.email_text }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "1b31aff4-5f0e-5517-a6d2-4fb38a8d2e74",
+      "name": "Kirim Email SMTP",
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        3120,
+        220
+      ],
+      "credentials": {
+        "smtp": {
+          "id": "REPLACE_SMTP",
+          "name": "Email SMTP - Hubungkan Akun Anda"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Lead CRM Dinamis\n1. Jalankan **Uji Manual** untuk melihat demo tanpa koneksi akun.\n2. Edit node **Config** sesuai usaha Anda.\n3. Pilih kredensial pada node integrasi.\n4. Ubah **dry_run** menjadi **false**, simpan, lalu aktifkan.\n\nWebhook POST menerima JSON atau data formulir. Route kategori yang tersedia: sales, support, general.",
+        "height": 260,
+        "width": 850,
+        "color": 3
+      },
+      "id": "22944716-f945-5752-90bf-f0a903ad378d",
+      "name": "Petunjuk",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        -380
+      ]
+    }
+  ],
+  "connections": {
+    "Uji Manual": {
+      "main": [
+        [
+          {
+            "node": "Tandai Uji Manual",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Tandai Uji Manual": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Webhook Masuk": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Formulir": {
+      "main": [
+        [
+          {
+            "node": "Config",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Arahkan Kategori": {
+      "main": [
+        [
+          {
+            "node": "Lead Sales",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lead Support",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Lead Umum",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Config": {
+      "main": [
+        [
+          {
+            "node": "Normalisasi Data",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalisasi Data": {
+      "main": [
+        [
+          {
+            "node": "Filter dan Klasifikasi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Filter dan Klasifikasi": {
+      "main": [
+        [
+          {
+            "node": "Arahkan Kategori",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Sales": {
+      "main": [
+        [
+          {
+            "node": "Mode Demo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Support": {
+      "main": [
+        [
+          {
+            "node": "Mode Demo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Lead Umum": {
+      "main": [
+        [
+          {
+            "node": "Mode Demo?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Mode Demo?": {
+      "main": [
+        [
+          {
+            "node": "Hasil Demo",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Siapkan Baris Spreadsheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Siapkan Baris Spreadsheet": {
+      "main": [
+        [
+          {
+            "node": "Simpan ke Google Sheets",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simpan ke Google Sheets": {
+      "main": [
+        [
+          {
+            "node": "Pulihkan Data Notifikasi",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Pulihkan Data Notifikasi": {
+      "main": [
+        [
+          {
+            "node": "Kirim Telegram?",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "Kirim Email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kirim Telegram?": {
+      "main": [
+        [
+          {
+            "node": "Notifikasi Telegram",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Kirim Email?": {
+      "main": [
+        [
+          {
+            "node": "Kirim Email SMTP",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Asia/Jakarta"
+  },
+  "versionId": "1afdd913-df6a-5ae9-a7f0-9808566c80f9",
+  "pinData": {}
+}

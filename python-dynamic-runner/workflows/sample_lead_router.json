@@ -1,0 +1,170 @@
+{
+  "name": "Routing Prospek dan Permintaan Pelanggan",
+  "description": "Menstandarkan data prospek dan menentukan PIC berdasarkan kategori atau kata kunci.",
+  "steps": [
+    {
+      "action": "read_csv",
+      "path": "data/leads.csv",
+      "required_columns": [
+        "nama",
+        "email",
+        "kategori",
+        "pesan",
+        "nilai"
+      ]
+    },
+    {
+      "action": "transform_fields",
+      "changes": [
+        {
+          "op": "trim",
+          "from": "nama",
+          "to": "nama"
+        },
+        {
+          "op": "trim",
+          "from": "email",
+          "to": "email"
+        },
+        {
+          "op": "lower",
+          "from": "email",
+          "to": "email"
+        },
+        {
+          "op": "trim",
+          "from": "kategori",
+          "to": "kategori"
+        },
+        {
+          "op": "lower",
+          "from": "kategori",
+          "to": "kategori"
+        },
+        {
+          "op": "number",
+          "from": "nilai",
+          "to": "nilai",
+          "default": 0
+        }
+      ]
+    },
+    {
+      "action": "filter_rows",
+      "match": "all",
+      "conditions": [
+        {
+          "field": "nama",
+          "op": "not_empty"
+        },
+        {
+          "field": "kategori",
+          "op": "ne",
+          "value": "spam"
+        }
+      ]
+    },
+    {
+      "action": "transform_fields",
+      "changes": [
+        {
+          "op": "route",
+          "to": "pic",
+          "rules": [
+            {
+              "match": "any",
+              "conditions": [
+                {
+                  "field": "kategori",
+                  "op": "eq",
+                  "value": "pembayaran"
+                },
+                {
+                  "field": "pesan",
+                  "op": "contains",
+                  "value": "invoice"
+                }
+              ],
+              "value": "Keuangan"
+            },
+            {
+              "match": "any",
+              "conditions": [
+                {
+                  "field": "kategori",
+                  "op": "in",
+                  "value": [
+                    "penjualan",
+                    "konsultasi",
+                    "booking"
+                  ]
+                }
+              ],
+              "value": "Penjualan"
+            }
+          ],
+          "default": "Layanan Pelanggan"
+        },
+        {
+          "op": "route",
+          "to": "prioritas",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "field": "nilai",
+                  "op": "gte",
+                  "value": 1000000
+                }
+              ],
+              "value": "Tinggi"
+            }
+          ],
+          "default": "Normal"
+        },
+        {
+          "op": "template",
+          "to": "pesan_tindak_lanjut",
+          "template": "Halo {nama}, permintaan Anda akan ditangani oleh tim {pic}."
+        }
+      ],
+      "save_as": "leads"
+    },
+    {
+      "action": "aggregate_kpi",
+      "metrics": {
+        "jumlah_lead": {
+          "op": "count"
+        },
+        "potensi_nilai": {
+          "op": "sum",
+          "field": "nilai"
+        }
+      },
+      "group_by": [
+        "pic"
+      ],
+      "save_as": "per_pic"
+    },
+    {
+      "action": "export_excel",
+      "path": "output/routing-leads.xlsx",
+      "sheets": {
+        "Leads": "leads",
+        "Ringkasan_PIC": "per_pic"
+      }
+    },
+    {
+      "action": "export_csv",
+      "input": "leads",
+      "path": "output/routing-leads.csv"
+    },
+    {
+      "action": "send_webhook_or_dry_run",
+      "dry_run": true,
+      "url_env": "WORKFLOW_WEBHOOK_URL",
+      "preview_path": "output/notifikasi-leads.json",
+      "message_template": "{nama} -> {pic} (prioritas {prioritas})"
+    }
+  ]
+}

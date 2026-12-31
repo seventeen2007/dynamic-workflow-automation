@@ -1,0 +1,152 @@
+{
+  "name": "Laporan Penjualan dan Peringatan Harian",
+  "description": "Mengolah transaksi selesai, menghitung nilai penjualan, dan membuat laporan CSV serta Excel.",
+  "steps": [
+    {
+      "action": "read_csv",
+      "path": "data/penjualan.csv",
+      "required_columns": [
+        "id",
+        "tanggal",
+        "kategori",
+        "produk",
+        "jumlah",
+        "harga",
+        "status"
+      ],
+      "save_as": "sumber"
+    },
+    {
+      "action": "filter_rows",
+      "conditions": [
+        {
+          "field": "status",
+          "op": "in",
+          "value": [
+            "selesai",
+            "paid",
+            "lunas"
+          ]
+        }
+      ]
+    },
+    {
+      "action": "transform_fields",
+      "changes": [
+        {
+          "op": "trim",
+          "from": "kategori",
+          "to": "kategori"
+        },
+        {
+          "op": "number",
+          "from": "jumlah",
+          "to": "jumlah"
+        },
+        {
+          "op": "number",
+          "from": "harga",
+          "to": "harga"
+        },
+        {
+          "op": "calculate",
+          "left": "jumlah",
+          "operator": "multiply",
+          "right": {
+            "field": "harga"
+          },
+          "to": "total"
+        },
+        {
+          "op": "route",
+          "to": "kategori_transaksi",
+          "rules": [
+            {
+              "conditions": [
+                {
+                  "field": "total",
+                  "op": "gte",
+                  "value": 500000
+                }
+              ],
+              "value": "Besar"
+            }
+          ],
+          "default": "Reguler"
+        }
+      ],
+      "save_as": "transaksi"
+    },
+    {
+      "action": "aggregate_kpi",
+      "group_by": [
+        "kategori"
+      ],
+      "metrics": {
+        "jumlah_transaksi": {
+          "op": "count"
+        },
+        "total_penjualan": {
+          "op": "sum",
+          "field": "total"
+        },
+        "total_unit": {
+          "op": "sum",
+          "field": "jumlah"
+        },
+        "rata_rata": {
+          "op": "avg",
+          "field": "total"
+        }
+      },
+      "alerts": [
+        {
+          "field": "total_penjualan",
+          "op": "lt",
+          "value": 200000,
+          "message": "Penjualan kategori di bawah Rp200.000"
+        }
+      ],
+      "save_as": "ringkasan"
+    },
+    {
+      "action": "aggregate_kpi",
+      "input": "transaksi",
+      "metrics": {
+        "jumlah_transaksi": {
+          "op": "count"
+        },
+        "total_penjualan": {
+          "op": "sum",
+          "field": "total"
+        },
+        "total_unit": {
+          "op": "sum",
+          "field": "jumlah"
+        }
+      },
+      "save_as": "total"
+    },
+    {
+      "action": "export_excel",
+      "path": "output/laporan-penjualan.xlsx",
+      "sheets": {
+        "Transaksi": "transaksi",
+        "Per_Kategori": "ringkasan",
+        "Total": "total"
+      }
+    },
+    {
+      "action": "export_csv",
+      "input": "ringkasan",
+      "path": "output/ringkasan-penjualan.csv"
+    },
+    {
+      "action": "send_webhook_or_dry_run",
+      "dry_run": true,
+      "url_env": "WORKFLOW_WEBHOOK_URL",
+      "preview_path": "output/notifikasi-penjualan.json",
+      "message_template": "{kategori}: Rp{total_penjualan} dari {jumlah_transaksi} transaksi. {peringatan}"
+    }
+  ]
+}

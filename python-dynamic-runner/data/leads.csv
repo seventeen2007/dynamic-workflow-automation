@@ -1,0 +1,6 @@
+nama,email,kategori,pesan,nilai
+" Budi Contoh ",BUDI@example.com,Penjualan,Ingin memesan layanan,1500000
+Siti Contoh,siti@example.com,Pembayaran,Mohon cek invoice,300000
+Andi Contoh,andi@example.com,Booking,Ingin reservasi,200000
+Rina Contoh,rina@example.com,Umum,Apa jam operasional?,
+Spam Contoh,spam@example.com,spam,Promosi,0

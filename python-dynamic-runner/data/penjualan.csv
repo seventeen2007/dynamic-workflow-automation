@@ -1,0 +1,7 @@
+id,tanggal,kategori,produk,jumlah,harga,status
+TRX-001,2026-12-01,Makanan,Paket Nasi,5,25000,selesai
+TRX-002,2026-12-01,Minuman,Kopi Susu,4,18000,lunas
+TRX-003,2026-12-02,Makanan,Paket Rapat,10,45000,paid
+TRX-004,2026-12-02,Kerajinan,Tas Rajut,2,85000,selesai
+TRX-005,2026-12-03,Minuman,Teh,1,10000,batal
+TRX-006,2026-12-03,Minuman,Jus,3,15000,belum bayar
